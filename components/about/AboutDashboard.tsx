@@ -89,7 +89,7 @@ export default function AboutDashboard() {
         className="pointer-events-none absolute -left-12 -top-12 h-56 w-56 rounded-full opacity-30"
         style={{
           background:
-            "radial-gradient(circle, rgba(0,200,240,0.4), transparent 70%)",
+            "radial-gradient(circle, rgba(192,133,82,0.4), transparent 70%)",
           filter: "blur(40px)",
         }}
         aria-hidden="true"
@@ -98,7 +98,7 @@ export default function AboutDashboard() {
         className="pointer-events-none absolute -bottom-8 -right-8 h-64 w-64 rounded-full opacity-25"
         style={{
           background:
-            "radial-gradient(circle, rgba(139,92,246,0.5), transparent 70%)",
+            "radial-gradient(circle, rgba(192,133,82,0.5), transparent 70%)",
           filter: "blur(48px)",
         }}
         aria-hidden="true"
@@ -107,7 +107,7 @@ export default function AboutDashboard() {
         className="pointer-events-none absolute bottom-1/3 left-1/3 h-32 w-32 rounded-full opacity-20"
         style={{
           background:
-            "radial-gradient(circle, rgba(240,98,146,0.4), transparent 70%)",
+            "radial-gradient(circle, rgba(140,90,60,0.4), transparent 70%)",
           filter: "blur(32px)",
         }}
         aria-hidden="true"

@@ -19,11 +19,11 @@ import { useInView } from "@/lib/useInView";
 
 /* ── Accent palette ── */
 const ACCENT_COLORS: Record<string, { text: string; rgb: string; gradient: string }> = {
-  cyan: { text: "#4dd9f5", rgb: "0,200,240", gradient: "linear-gradient(135deg,#00c8f0,#4a7cf7)" },
-  blue: { text: "#7aa5ff", rgb: "74,124,247", gradient: "linear-gradient(135deg,#4a7cf7,#6b8fff)" },
-  purple: { text: "#b48bff", rgb: "139,92,246", gradient: "linear-gradient(135deg,#8b5cf6,#a78bfa)" },
-  aurora: { text: "#ff8fb1", rgb: "240,98,146", gradient: "linear-gradient(135deg,#f06292,#ff8fb1)" },
-  holo: { text: "#c4aaff", rgb: "139,92,246", gradient: "linear-gradient(135deg,#00c8f0,#4a7cf7,#8b5cf6,#f06292)" },
+  cyan: { text: "#E8C9AD", rgb: "192,133,82", gradient: "linear-gradient(135deg,#C08552,#8C5A3C)" },
+  blue: { text: "#E8C9AD", rgb: "140,90,60", gradient: "linear-gradient(135deg,#8C5A3C,#C08552)" },
+  purple: { text: "#E8C9AD", rgb: "192,133,82", gradient: "linear-gradient(135deg,#C08552,#E8C9AD)" },
+  aurora: { text: "#E8C9AD", rgb: "140,90,60", gradient: "linear-gradient(135deg,#8C5A3C,#E8C9AD)" },
+  holo: { text: "#E8C9AD", rgb: "192,133,82", gradient: "linear-gradient(135deg,#C08552,#8C5A3C,#C08552,#8C5A3C)" },
 };
 
 /* ── Devicon SVG Logo Mapper ── */
@@ -118,7 +118,7 @@ export default function ProjectCaseStudy({
         ref={cardRef}
         className="relative overflow-hidden rounded-2xl border transition-colors duration-300"
         style={{
-          background: "linear-gradient(160deg, rgba(14,17,40,0.94), rgba(9,11,26,0.97))",
+          background: "linear-gradient(160deg, rgba(75,46,43,0.96), rgba(92,57,48,0.98))",
           backdropFilter: "blur(24px)",
           WebkitBackdropFilter: "blur(24px)",
           borderColor: isOpen

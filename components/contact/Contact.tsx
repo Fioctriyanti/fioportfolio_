@@ -14,6 +14,7 @@ import {
   Heart,
   ChevronUp,
   Sparkles,
+  GitBranch,
 } from "lucide-react";
 import { useInView } from "@/lib/useInView";
 
@@ -66,7 +67,7 @@ function useDecryptText(target: string, trigger: boolean, speed = 40) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   CONTACT CARD DATA — Dark Purple Text Theme
+   CONTACT CARD DATA
 ═══════════════════════════════════════════════════════ */
 interface ContactChannel {
   id: string;
@@ -75,15 +76,14 @@ interface ContactChannel {
   handle: string;
   description: string;
   href: string;
-  accent: {
-    text: string;
-    rgb: string;
-    gradient: string;
-    glow: string;
-    border: string;
-  };
   cta: string;
 }
+
+const CARD_ACCENT = {
+  rgb: "75,46,43",
+  gradient: "linear-gradient(135deg,#4B2E2B,#8C5A3C)",
+  border: "rgba(140,90,60,0.3)",
+};
 
 const CHANNELS: ContactChannel[] = [
   {
@@ -94,13 +94,6 @@ const CHANNELS: ContactChannel[] = [
     description:
       "Connect professionally — projects, collaborations, internship inquiries, or just to say hello.",
     href: "https://www.linkedin.com/in/fio-octriyanti-6a4292322",
-    accent: {
-      text: "#3b0764",
-      rgb: "59,7,100",
-      gradient: "linear-gradient(135deg,#3b0764,#581c87)",
-      glow: "rgba(59,7,100,0.15)",
-      border: "rgba(88,28,135,0.3)",
-    },
     cta: "View Profile",
   },
   {
@@ -111,14 +104,16 @@ const CHANNELS: ContactChannel[] = [
     description:
       "A more personal window — day-to-day life, learning, and the things I find worth sharing.",
     href: "https://instagram.com/fouwlyy",
-    accent: {
-      text: "#4c1d95",
-      rgb: "76,29,149",
-      gradient: "linear-gradient(135deg,#4c1d95,#6b21a8)",
-      glow: "rgba(76,29,149,0.15)",
-      border: "rgba(107,33,168,0.3)",
-    },
     cta: "Follow",
+  },
+  {
+    id: "github",
+    icon: <GitBranch className="h-5 w-5" strokeWidth={2} />,
+    platform: "GitHub",
+    handle: "Fioctriyanti",
+    description: "Explore the source code behind my data science and web projects.",
+    href: "https://github.com/Fioctriyanti",
+    cta: "View Repositories",
   },
   {
     id: "email",
@@ -128,13 +123,6 @@ const CHANNELS: ContactChannel[] = [
     description:
       "For research proposals, internship discussions, detailed enquiries, or anything that needs more than a DM.",
     href: "mailto:fioulaoktriyanti@gmail.com",
-    accent: {
-      text: "#3b0764",
-      rgb: "59,7,100",
-      gradient: "linear-gradient(135deg,#2e1065,#581c87)",
-      glow: "rgba(59,7,100,0.15)",
-      border: "rgba(88,28,135,0.3)",
-    },
     cta: "Send Email",
   },
 ];
@@ -155,7 +143,6 @@ function ContactCard({
   const [hovered, setHovered] = useState(false);
   const [spotX, setSpotX] = useState(50);
   const [spotY, setSpotY] = useState(40);
-  const a = channel.accent;
 
   const handleText = useDecryptText(channel.handle, hovered, 35);
   const platformText = useDecryptText(channel.platform, isVisible, 45);
@@ -180,22 +167,22 @@ function ContactCard({
         target={channel.id !== "email" ? "_blank" : undefined}
         rel={channel.id !== "email" ? "noopener noreferrer" : undefined}
         aria-label={`Contact via ${channel.platform}: ${channel.handle}`}
-        className="block"
+        className="block h-full"
       >
         <div
           ref={cardRef}
           onPointerMove={handlePointerMove}
           onPointerEnter={() => setHovered(true)}
           onPointerLeave={() => setHovered(false)}
-          className="group relative overflow-hidden rounded-2xl border transition-all duration-300"
+          className="group relative h-full overflow-hidden rounded-2xl border transition-all duration-300"
           style={{
-            background: "linear-gradient(160deg, rgba(250, 245, 255, 0.95), rgba(243, 232, 255, 0.98))",
+            background: "linear-gradient(160deg, rgba(255, 253, 249, 0.96), rgba(255, 248, 240, 0.98))",
             backdropFilter: "blur(24px)",
             WebkitBackdropFilter: "blur(24px)",
-            borderColor: hovered ? a.border : "rgba(88, 28, 135, 0.2)",
+            borderColor: hovered ? CARD_ACCENT.border : "rgba(140, 90, 60, 0.2)",
             boxShadow: hovered
-              ? `0 20px 50px rgba(${a.rgb},0.2), 0 0 0 1px rgba(${a.rgb},0.1)`
-              : "0 4px 20px rgba(59, 7, 100, 0.06)",
+              ? `0 20px 50px rgba(${CARD_ACCENT.rgb},0.2), 0 0 0 1px rgba(${CARD_ACCENT.rgb},0.1)`
+              : "0 4px 20px rgba(75, 46, 43, 0.06)",
             transform: hovered ? "translateY(-6px) scale(1.01)" : "translateY(0) scale(1)",
           }}
         >
@@ -203,7 +190,7 @@ function ContactCard({
           <div
             className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
             style={{
-              background: `radial-gradient(circle 200px at ${spotX}% ${spotY}%,rgba(${a.rgb},0.12),transparent 70%)`,
+              background: `radial-gradient(circle 200px at ${spotX}% ${spotY}%,rgba(${CARD_ACCENT.rgb},0.12),transparent 70%)`,
               opacity: hovered ? 1 : 0,
             }}
             aria-hidden="true"
@@ -212,19 +199,19 @@ function ContactCard({
           {/* Accent line */}
           <div
             className="absolute inset-x-0 top-0 h-[3px] rounded-t-2xl transition-opacity duration-300"
-            style={{ background: a.gradient, opacity: hovered ? 1 : 0.6 }}
+            style={{ background: CARD_ACCENT.gradient, opacity: hovered ? 1 : 0.6 }}
             aria-hidden="true"
           />
 
           {/* Content */}
-          <div className="relative z-10 p-7">
+          <div className="relative z-10 flex h-full flex-col p-6">
             <div
               className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-300"
               style={{
-                background: "rgba(88, 28, 135, 0.12)",
-                border: "1px solid rgba(88, 28, 135, 0.25)",
-                color: "#3b0764",
-                boxShadow: hovered ? "0 0 15px rgba(59, 7, 100, 0.2)" : "none",
+                background: "rgba(140, 90, 60, 0.12)",
+                border: "1px solid rgba(140, 90, 60, 0.25)",
+                color: "#4B2E2B",
+                boxShadow: hovered ? "0 0 15px rgba(75, 46, 43, 0.2)" : "none",
               }}
               aria-hidden="true"
             >
@@ -233,30 +220,30 @@ function ContactCard({
 
             <div
               className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] font-bold"
-              style={{ color: "#581c87" }}
+              style={{ color: "#8C5A3C" }}
             >
               {platformText}
             </div>
 
             <div
-              className="mb-4 font-bold leading-tight transition-all duration-200"
+              className="mb-4 font-bold leading-tight [overflow-wrap:anywhere] transition-all duration-200"
               style={{
                 fontFamily: "var(--font-poppins)",
                 fontSize: "clamp(1.1rem,2.5vw,1.35rem)",
                 letterSpacing: "-0.01em",
-                color: "#2e1065",
+                color: "#4B2E2B",
               }}
             >
               {handleText}
             </div>
 
-            <p className="mb-6 text-[13px] leading-[1.8] font-medium" style={{ color: "#4c1d95" }}>
+            <p className="mb-6 text-[13px] leading-[1.8] font-medium" style={{ color: "#4B2E2B" }}>
               {channel.description}
             </p>
 
             <div
-              className="flex items-center gap-2 font-mono text-[11px] font-bold transition-all duration-200"
-              style={{ color: "#3b0764" }}
+              className="mt-auto flex items-center gap-2 font-mono text-[11px] font-bold transition-all duration-200"
+              style={{ color: "#4B2E2B" }}
             >
               {channel.cta}
               <ArrowUpRight
@@ -302,7 +289,7 @@ function FinalCTA({ isVisible }: { isVisible: boolean }) {
         className="h-px w-32 origin-center rounded-full"
         style={{
           background:
-            "linear-gradient(90deg,transparent,rgba(59,7,100,0.6),rgba(88,28,135,0.8),rgba(59,7,100,0.6),transparent)",
+            "linear-gradient(90deg,transparent,rgba(75,46,43,0.6),rgba(140,90,60,0.8),rgba(75,46,43,0.6),transparent)",
         }}
         aria-hidden="true"
       />
@@ -312,19 +299,19 @@ function FinalCTA({ isVisible }: { isVisible: boolean }) {
         <div className="flex items-center justify-center gap-2.5 mb-4">
           <Sparkles
             className="h-4 w-4"
-            style={{ color: "#3b0764" }}
+            style={{ color: "#4B2E2B" }}
             strokeWidth={2}
             aria-hidden="true"
           />
           <span
             className="font-mono text-[11px] uppercase tracking-[0.18em] font-bold"
-            style={{ color: "#3b0764" }}
+            style={{ color: "#4B2E2B" }}
           >
             Open to opportunities
           </span>
           <Sparkles
             className="h-4 w-4"
-            style={{ color: "#3b0764" }}
+            style={{ color: "#4B2E2B" }}
             strokeWidth={2}
             aria-hidden="true"
           />
@@ -336,7 +323,7 @@ function FinalCTA({ isVisible }: { isVisible: boolean }) {
           style={{
             fontFamily: "var(--font-poppins)",
             fontSize: "clamp(1.6rem,4vw,3rem)",
-            color: "#3b0764",
+            color: "#4B2E2B",
           }}
         >
           {ctaText}
@@ -344,7 +331,7 @@ function FinalCTA({ isVisible }: { isVisible: boolean }) {
 
         <p
           className="mt-5 text-[14px] leading-[1.8] mx-auto max-w-lg font-medium"
-          style={{ fontFamily: "var(--font-poppins)", color: "#4c1d95" }}
+          style={{ fontFamily: "var(--font-poppins)", color: "#4B2E2B" }}
         >
           Whether it&apos;s discussing Data Science, Artificial Intelligence,
           research, internships, or future collaborations, I&apos;d be delighted
@@ -359,10 +346,10 @@ function FinalCTA({ isVisible }: { isVisible: boolean }) {
         onMouseLeave={() => setHovered(false)}
         className="relative inline-flex items-center gap-3 overflow-hidden rounded-full px-8 py-3.5 text-[14px] font-bold text-white transition-all duration-300"
         style={{
-          background: "linear-gradient(135deg, #2e1065, #3b0764, #581c87)",
+          background: "linear-gradient(135deg, #4B2E2B, #4B2E2B, #8C5A3C)",
           boxShadow: hovered
-            ? "0 8px 32px rgba(59,7,100,0.5), 0 2px 8px rgba(88,28,135,0.3)"
-            : "0 4px 20px rgba(59,7,100,0.35)",
+            ? "0 8px 32px rgba(75,46,43,0.5), 0 2px 8px rgba(140,90,60,0.3)"
+            : "0 4px 20px rgba(75,46,43,0.35)",
           transform: hovered ? "translateY(-2px) scale(1.02)" : "translateY(0) scale(1)",
         }}
         aria-label="Send email to fioulaoktriyanti@gmail.com"
@@ -384,17 +371,17 @@ function FinalCTA({ isVisible }: { isVisible: boolean }) {
       <div
         className="flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[11px] font-bold"
         style={{
-          background: "rgba(243, 232, 255, 0.9)",
-          border: "1px solid rgba(88, 28, 135, 0.3)",
-          color: "#3b0764",
-          boxShadow: "0 2px 10px rgba(59, 7, 100, 0.08)",
+          background: "rgba(255, 253, 249, 0.92)",
+          border: "1px solid rgba(140, 90, 60, 0.3)",
+          color: "#4B2E2B",
+          boxShadow: "0 2px 10px rgba(75, 46, 43, 0.08)",
         }}
       >
         <span
           className="h-2 w-2 rounded-full"
           style={{
-            background: "#581c87",
-            boxShadow: "0 0 8px #581c87",
+            background: "#8C5A3C",
+            boxShadow: "0 0 8px #8C5A3C",
             animation: "pulse 2s ease-in-out infinite",
           }}
           aria-hidden="true"
@@ -426,16 +413,16 @@ function Footer() {
     <footer
       className="relative border-t"
       style={{
-        borderColor: "rgba(216,180,254,0.12)",
+        borderColor: "rgba(232,201,173,0.12)",
         background:
-          "linear-gradient(180deg,#10051e 0%,#080210 100%)",
+          "linear-gradient(180deg,#4B2E2B 0%,#4B2E2B 100%)",
       }}
     >
       <div
         className="absolute inset-x-0 top-0 h-px"
         style={{
           background:
-            "linear-gradient(90deg,transparent,rgba(168,85,247,0.35) 30%,rgba(216,180,254,0.35) 70%,transparent)",
+            "linear-gradient(90deg,transparent,rgba(192,133,82,0.35) 30%,rgba(232,201,173,0.35) 70%,transparent)",
         }}
         aria-hidden="true"
       />
@@ -449,8 +436,8 @@ function Footer() {
               className="mb-1 text-[15px] font-semibold"
               style={{
                 fontFamily: "var(--font-poppins)",
-                color: "#f3e8ff",
-                textShadow: "0 0 12px rgba(233,213,255,0.8), 0 0 22px rgba(192,132,252,0.6)",
+                color: "#FFF8F0",
+                textShadow: "0 0 12px rgba(255,248,240,0.8), 0 0 22px rgba(192,133,82,0.45)",
               }}
             >
               Fio Octriyanti
@@ -458,8 +445,8 @@ function Footer() {
             <div
               className="font-mono text-[10px]"
               style={{
-                color: "#d8b4fe",
-                textShadow: "0 0 8px rgba(216,180,254,0.6)",
+                color: "#E8C9AD",
+                textShadow: "0 0 8px rgba(232,201,173,0.6)",
               }}
             >
               Data Science Undergraduate · UNESA · Surabaya
@@ -471,8 +458,8 @@ function Footer() {
             <div
               className="font-mono text-[9px] uppercase tracking-[0.14em]"
               style={{
-                color: "#e9d5ff",
-                textShadow: "0 0 8px rgba(233,213,255,0.6)",
+                color: "#FFF8F0",
+                textShadow: "0 0 8px rgba(255,248,240,0.6)",
               }}
             >
               Built with
@@ -483,17 +470,17 @@ function Footer() {
                   key={item.name}
                   className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9.5px]"
                   style={{
-                    borderColor: "rgba(216,180,254,0.25)",
-                    background: "rgba(168,85,247,0.1)",
-                    color: "#f3e8ff",
-                    textShadow: "0 0 6px rgba(233,213,255,0.6)",
-                    boxShadow: "0 0 10px rgba(168,85,247,0.15)",
+                    borderColor: "rgba(232,201,173,0.25)",
+                    background: "rgba(192,133,82,0.1)",
+                    color: "#FFF8F0",
+                    textShadow: "0 0 6px rgba(255,248,240,0.6)",
+                    boxShadow: "0 0 10px rgba(192,133,82,0.15)",
                   }}
                   title={item.name}
                 >
                   <span
                     className="text-[8px]"
-                    style={{ color: "#d8b4fe", textShadow: "0 0 6px rgba(216,180,254,0.8)" }}
+                    style={{ color: "#E8C9AD", textShadow: "0 0 6px rgba(232,201,173,0.8)" }}
                     aria-hidden="true"
                   >
                     {item.icon}
@@ -509,8 +496,8 @@ function Footer() {
             onClick={scrollToTop}
             className="flex items-center gap-2 font-mono text-[10px] transition-all duration-200 hover:scale-105"
             style={{
-              color: "#e9d5ff",
-              textShadow: "0 0 8px rgba(233,213,255,0.7)",
+              color: "#FFF8F0",
+              textShadow: "0 0 8px rgba(255,248,240,0.7)",
             }}
             aria-label="Scroll back to top"
           >
@@ -518,7 +505,7 @@ function Footer() {
             <ChevronUp
               className="h-3.5 w-3.5"
               strokeWidth={2}
-              style={{ filter: "drop-shadow(0 0 6px rgba(233,213,255,0.8))" }}
+              style={{ filter: "drop-shadow(0 0 6px rgba(255,248,240,0.8))" }}
               aria-hidden="true"
             />
           </button>
@@ -526,7 +513,7 @@ function Footer() {
 
         <div
           className="my-8 h-px w-full"
-          style={{ background: "rgba(216,180,254,0.12)" }}
+          style={{ background: "rgba(232,201,173,0.12)" }}
           aria-hidden="true"
         />
 
@@ -534,15 +521,15 @@ function Footer() {
           <p
             className="font-mono text-[9.5px]"
             style={{
-              color: "#d8b4fe",
-              textShadow: "0 0 8px rgba(216,180,254,0.5)",
+              color: "#E8C9AD",
+              textShadow: "0 0 8px rgba(232,201,173,0.5)",
             }}
           >
             Designed &amp; Developed by{" "}
             <span
               style={{
-                color: "#ffffff",
-                textShadow: "0 0 12px rgba(233,213,255,0.9), 0 0 20px rgba(192,132,252,0.7)",
+                color: "#FFF8F0",
+                textShadow: "0 0 12px rgba(255,248,240,0.9), 0 0 20px rgba(192,133,82,0.5)",
               }}
             >
               Fio Octriyanti
@@ -553,16 +540,16 @@ function Footer() {
           <p
             className="flex items-center gap-1.5 font-mono text-[9.5px]"
             style={{
-              color: "#d8b4fe",
-              textShadow: "0 0 8px rgba(216,180,254,0.5)",
+              color: "#E8C9AD",
+              textShadow: "0 0 8px rgba(232,201,173,0.5)",
             }}
           >
             Made with{" "}
             <Heart
               className="h-3 w-3"
               style={{
-                color: "#f472b6",
-                filter: "drop-shadow(0 0 6px rgba(244,114,182,0.8))",
+                color: "#C08552",
+                filter: "drop-shadow(0 0 6px rgba(192,133,82,0.8))",
               }}
               strokeWidth={2}
               aria-hidden="true"
@@ -585,11 +572,11 @@ export default function Contact() {
     <>
       <section
         id="contact"
-        className="relative overflow-hidden pb-12 pt-24 md:pt-32"
+        className="relative overflow-hidden pt-8 pb-12 md:pt-10"
         aria-labelledby="contact-heading"
         style={{
           background:
-            "linear-gradient(180deg,#130826 0%,#0e051d 50%,#080310 100%)",
+            "linear-gradient(180deg,#4B2E2B 0%,#4B2E2B 50%,#4B2E2B 100%)",
         }}
       >
         <div
@@ -599,21 +586,21 @@ export default function Contact() {
           <div
             className="absolute -left-20 top-1/4 h-[420px] w-[420px] rounded-full opacity-[0.12]"
             style={{
-              background: "radial-gradient(circle,#7e22ce,transparent 65%)",
+              background: "radial-gradient(circle,#C08552,transparent 65%)",
               filter: "blur(80px)",
             }}
           />
           <div
             className="absolute -right-16 bottom-1/3 h-[380px] w-[380px] rounded-full opacity-[0.1]"
             style={{
-              background: "radial-gradient(circle,#a855f7,transparent 65%)",
+              background: "radial-gradient(circle,#C08552,transparent 65%)",
               filter: "blur(70px)",
             }}
           />
           <div
             className="absolute left-1/2 top-2/3 h-56 w-[500px] -translate-x-1/2 rounded-full opacity-[0.08]"
             style={{
-              background: "radial-gradient(ellipse,#e9d5ff,transparent 60%)",
+              background: "radial-gradient(ellipse,#FFF8F0,transparent 60%)",
               filter: "blur(65px)",
             }}
           />
@@ -621,15 +608,15 @@ export default function Contact() {
             className="absolute inset-x-0 top-0 h-px"
             style={{
               background:
-                "linear-gradient(90deg,transparent,rgba(168,85,247,0.2) 40%,rgba(216,180,254,0.2) 60%,transparent)",
+                "linear-gradient(90deg,transparent,rgba(192,133,82,0.2) 40%,rgba(232,201,173,0.2) 60%,transparent)",
             }}
           />
         </div>
 
-        <div className="relative mx-auto max-w-[1100px] px-6 md:px-12">
+        <div className="relative mx-auto max-w-6xl px-5 md:px-8">
 
           {/* Section heading */}
-          <div className="mb-14 text-center">
+          <div className="mb-8 text-center md:mb-10">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -640,20 +627,20 @@ export default function Contact() {
               <div
                 className="h-px w-10 rounded-full"
                 style={{
-                  background: "linear-gradient(90deg,transparent,#3b0764)",
+                  background: "linear-gradient(90deg,transparent,#4B2E2B)",
                 }}
                 aria-hidden="true"
               />
               <span
                 className="font-mono text-[11px] uppercase tracking-[0.18em] font-bold"
-                style={{ color: "#3b0764" }}
+                style={{ color: "#4B2E2B" }}
               >
                 Contact
               </span>
               <div
                 className="h-px w-10 rounded-full"
                 style={{
-                  background: "linear-gradient(90deg,#3b0764,transparent)",
+                  background: "linear-gradient(90deg,#4B2E2B,transparent)",
                 }}
                 aria-hidden="true"
               />
@@ -669,7 +656,7 @@ export default function Contact() {
               className="text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-[1.05] tracking-tight"
               style={{
                 fontFamily: "var(--font-poppins)",
-                color: "#3b0764",
+                color: "#4B2E2B",
               }}
             >
               Let&apos;s Connect.
@@ -679,7 +666,7 @@ export default function Contact() {
           {/* Contact cards */}
           <div
             ref={sectionRef}
-            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
           >
             {CHANNELS.map((channel, i) => (
               <ContactCard

@@ -58,8 +58,8 @@ export default function PrismBackground() {
     // 3. MATERIAL SHADER (Warna Ungu & Cyan sesuai Palet Fio)
     const material = new THREE.ShaderMaterial({
       uniforms: {
-        color1: { value: new THREE.Color("#9E4ABB") }, // Ungu murni dari Gambar 3
-        color2: { value: new THREE.Color("#00ffff") }, // Aksentuasi Cyan
+        color1: { value: new THREE.Color("#C08552") }, // Ungu murni dari Gambar 3
+        color2: { value: new THREE.Color("#E8C9AD") }, // Warm cream accent
         iTime: { value: 0 },
         iMouse: { value: new THREE.Vector2(0, 0) }
       },

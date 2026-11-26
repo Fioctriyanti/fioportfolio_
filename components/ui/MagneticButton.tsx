@@ -47,7 +47,7 @@ export default function MagneticButton({
 
   const variantClass = {
     primary:
-      "text-white shadow-[0_4px_24px_rgba(74,124,247,0.4)] hover:shadow-[0_6px_32px_rgba(139,92,246,0.55)]",
+      "text-white shadow-[0_4px_24px_rgba(140,90,60,0.4)] hover:shadow-[0_6px_32px_rgba(192,133,82,0.55)]",
     secondary:
       "border border-white/25 text-white hover:border-white/45 hover:bg-white/5",
     ghost: "text-white/70 hover:text-white",
@@ -55,7 +55,7 @@ export default function MagneticButton({
 
   const gradientStyle =
     variant === "primary"
-      ? { background: "linear-gradient(135deg, #00c8f0, #4a7cf7, #8b5cf6)" }
+      ? { background: "linear-gradient(135deg, #C08552, #8C5A3C, #C08552)" }
       : undefined;
 
   const content = (

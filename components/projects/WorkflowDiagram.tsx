@@ -45,7 +45,7 @@ export default function WorkflowDiagram({ steps, accent }: WorkflowDiagramProps)
                   background: accent,
                   borderColor: "rgba(255,255,255,0.15)",
                   fontFamily: "var(--font-poppins)",
-                  boxShadow: `0 0 16px rgba(0,200,240,0.3)`,
+                  boxShadow: `0 0 16px rgba(192,133,82,0.3)`,
                 }}
               >
                 {step.step}

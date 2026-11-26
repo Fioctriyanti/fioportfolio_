@@ -22,7 +22,7 @@ export default function HeroMarquee() {
 
   return (
 <div
-  className="relative overflow-hidden border-y border-[#3A004D]/10 py-3 bg-transparent"
+  className="relative overflow-hidden border-y border-[#8C5A3C]/20 bg-transparent py-3"
         style={{
         maskImage:
           "linear-gradient(90deg, transparent, black 8%, black 92%, transparent)",
@@ -35,10 +35,10 @@ export default function HeroMarquee() {
         {list.map((word, i) => (
           <span
             key={`${word}-${i}`}
-            className="flex items-center gap-8 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] text-[#3A004D] font-semibold"
+            className="flex items-center gap-8 whitespace-nowrap font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4B2E2B]"
           >
             {word}
-            <span className="text-[#8B4F67]" aria-hidden="true">
+            <span className="text-[#C08552]" aria-hidden="true">
               ·
             </span>
           </span>

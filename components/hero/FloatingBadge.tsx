@@ -20,6 +20,10 @@ interface FloatingBadgeProps {
   imageFit?: 'contain' | 'cover';
   lanyardImage?: string | null;
   lanyardWidth?: number;
+  className?: string;
+  anchorX?: number;
+  interactive?: boolean;
+  largeBadgeScale?: number;
 }
 
 export default function FloatingBadge({
@@ -31,21 +35,31 @@ export default function FloatingBadge({
   backImage = '/images/back-lanyard.jpeg',
   imageFit = 'contain',
   lanyardImage = null,
-  lanyardWidth = 1.3
+  lanyardWidth = 1.3,
+  className,
+  anchorX,
+  interactive = true,
+  largeBadgeScale = 2.8,
 }: FloatingBadgeProps) {
   const [isMobile, setIsMobile] = useState(false);
+  const [isWide, setIsWide] = useState(false);
+  const physicsGravity: [number, number, number] = interactive ? gravity : [0, 0, 0];
 
   useEffect(() => {
     setIsMobile(window.innerWidth < 768);
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    setIsWide(window.innerWidth >= 1536);
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+      setIsWide(window.innerWidth >= 1536);
+    };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   return (
-    <div className="absolute inset-0 z-50 pointer-events-none">
+    <div className={`absolute z-50 pointer-events-none ${className ?? 'inset-0'}`}>
       <Canvas
-        className="pointer-events-auto w-full h-full"
+        className={`${interactive ? 'pointer-events-auto' : 'pointer-events-none'} h-full w-full`}
         camera={{ position: [position[0], position[1], position[2]], fov: fov }}
         dpr={[1, isMobile ? 1.5 : 2]}
         gl={{ alpha: transparent, antialias: true }}
@@ -54,7 +68,7 @@ export default function FloatingBadge({
         <ambientLight intensity={1.7} />
 
         <Suspense fallback={null}>
-          <Physics gravity={gravity} timeStep={isMobile ? 1 / 30 : 1 / 60}>
+          <Physics gravity={physicsGravity} timeStep={isMobile ? 1 / 30 : 1 / 60}>
             <Band
               isMobile={isMobile}
               frontImage={frontImage}
@@ -62,6 +76,9 @@ export default function FloatingBadge({
               imageFit={imageFit}
               lanyardImage={lanyardImage}
               lanyardWidth={lanyardWidth}
+              anchorX={anchorX}
+              interactive={interactive}
+              badgeScale={isWide ? largeBadgeScale : 2.8}
             />
           </Physics>
           <Environment blur={0.75}>
@@ -84,6 +101,9 @@ interface BandProps {
   imageFit?: 'contain' | 'cover';
   lanyardImage?: string | null;
   lanyardWidth?: number;
+  anchorX?: number;
+  interactive?: boolean;
+  badgeScale?: number;
 }
 
 function Band({
@@ -94,7 +114,10 @@ function Band({
   backImage = null,
   imageFit = 'contain',
   lanyardImage = null,
-  lanyardWidth = 1
+  lanyardWidth = 1,
+  anchorX,
+  interactive = true,
+  badgeScale = 2.8,
 }: BandProps) {
   const band = useRef<THREE.Mesh>(null),
     fixed = useRef<any>(null),
@@ -112,7 +135,7 @@ function Band({
   // Damping fisika lebih tinggi (4.0) agar gerakan tali tenang dan tidak bergejolak/melipat
   const segmentProps: any = { 
     type: 'dynamic', 
-    canSleep: false, 
+    canSleep: !interactive,
     colliders: false, 
     angularDamping: 4.0, 
     linearDamping: 4.0 
@@ -205,13 +228,13 @@ function Band({
     const safeDelta = Math.min(delta, 0.033);
     const t = state.clock.getElapsedTime();
 
-    if (dragged) {
+    if (interactive && dragged) {
       vec.set(state.pointer.x, state.pointer.y, 0.5).unproject(state.camera);
       dir.copy(vec).sub(state.camera.position).normalize();
       vec.add(dir.multiplyScalar(state.camera.position.length()));
       [card, j1, j2, j3, j4, fixed].forEach(ref => ref.current?.wakeUp());
       card.current?.setNextKinematicTranslation({ x: vec.x - dragged.x, y: vec.y - dragged.y, z: vec.z - dragged.z });
-    } else if (card.current) {
+    } else if (interactive && card.current) {
       // Dorongan ayunan sepoi-sepoi halus agar mengayun alami tanpa merusak bentuk tali
       const windX = Math.sin(t * 1.5) * 0.0004;
       const windZ = Math.cos(t * 1.2) * 0.0003;
@@ -234,11 +257,11 @@ function Band({
         ref.current.lerped.lerp(trans, lerpAlpha);
       });
 
-      if (j4.current && j3.current?.lerped && j2.current?.lerped && j1.current?.lerped && fixed.current) {
+      if (j4.current && fixed.current) {
         curve.points[0].copy(j4.current.translation());
-        curve.points[1].copy(j3.current.lerped);
-        curve.points[2].copy(j2.current.lerped);
-        curve.points[3].copy(j1.current.lerped);
+        curve.points[1].copy(interactive ? j3.current?.lerped ?? j3.current.translation() : j3.current.translation());
+        curve.points[2].copy(interactive ? j2.current?.lerped ?? j2.current.translation() : j2.current.translation());
+        curve.points[3].copy(interactive ? j1.current?.lerped ?? j1.current.translation() : j1.current.translation());
         curve.points[4].copy(fixed.current.translation());
       }
 
@@ -246,9 +269,11 @@ function Band({
         (band.current.geometry as any).setPoints(curve.getPoints(isMobile ? 20 : 36));
       }
 
-      ang.copy(card.current.angvel());
-      rot.copy(card.current.rotation());
-      card.current.setAngvel({ x: ang.x, y: ang.y - rot.y * 0.25, z: ang.z });
+      if (interactive) {
+        ang.copy(card.current.angvel());
+        rot.copy(card.current.rotation());
+        card.current.setAngvel({ x: ang.x, y: ang.y - rot.y * 0.25, z: ang.z });
+      }
     }
   });
 
@@ -265,7 +290,7 @@ function Band({
         j4: -0.88
         Card center: y = -0.88 - 1.43 = -2.31 (Tepat tegang 100% dari frame pertama)
       */}
-      <group position={isMobile ? [-1.8, 3.2, 0] : [-3.8, 3.6, 0]}>
+        <group position={[anchorX ?? (isMobile ? -1.8 : -3.8), isMobile ? 3.2 : 3.6, 0]}>
         <RigidBody ref={fixed} {...segmentProps} type="fixed" />
         <RigidBody position={[0, -0.22, 0]} ref={j1} {...segmentProps}>
           <BallCollider args={[0.08]} />
@@ -281,24 +306,24 @@ function Band({
         </RigidBody>
 
         <RigidBody position={[0, -2.31, 0]} ref={card} {...segmentProps} type={dragged ? 'kinematicPosition' : 'dynamic'}>
-          <CuboidCollider args={[0.8, 1.125, 0.01]} />
+          <CuboidCollider args={[1.02 * (badgeScale / 2.8), 1.46 * (badgeScale / 2.8), 0.01]} />
           <group
-            scale={2.15}
+            scale={badgeScale}
             position={[0, -1.2, -0.05]}
-            onPointerOver={() => hover(true)}
-            onPointerOut={() => hover(false)}
-            onPointerUp={(e: any) => {
+            onPointerOver={interactive ? () => hover(true) : undefined}
+            onPointerOut={interactive ? () => hover(false) : undefined}
+            onPointerUp={interactive ? (e: any) => {
               if (e.target && typeof e.target.releasePointerCapture === 'function') {
                 e.target.releasePointerCapture(e.pointerId);
               }
               drag(false);
-            }}
-            onPointerDown={(e: any) => {
+            } : undefined}
+            onPointerDown={interactive ? (e: any) => {
               if (e.target && typeof e.target.setPointerCapture === 'function') {
                 e.target.setPointerCapture(e.pointerId);
               }
               drag(new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation())));
-            }}
+            } : undefined}
           >
             <mesh geometry={nodes.card.geometry}>
               <meshStandardMaterial

@@ -30,7 +30,7 @@ export default function ProjectMetrics({ metrics, accent }: ProjectMetricsProps)
           role="listitem"
           className="flex flex-col gap-1 rounded-xl border border-white/8 p-4"
           style={{
-            background: "linear-gradient(135deg, rgba(16,20,44,0.7), rgba(9,11,26,0.8))",
+            background: "linear-gradient(135deg, rgba(75,46,43,0.94), rgba(140,90,60,0.9))",
           }}
         >
           <div

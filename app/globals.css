@@ -9,41 +9,40 @@
    ============================================================ */
 
 :root {
-  --prism-cyan: 139 92 246; /* Diubah ke nuansa ungu agar grid 3D harmonis */
-  --prism-lavender: 214 198 255;
-  --prism-blue: 158 188 255;
+  --prism-cyan: 192 133 82;
+  --prism-lavender: 232 201 173;
+  --prism-blue: 140 90 60;
   --prism-glow: 255 255 255;
 
-  /* Palet Hologram Ungu Sesuai Gambar Pendeteksian */
-  --fio-cyan: #9E4ABB;   /* Ungu Amethyst Terang */
-  --fio-blue: #8B4F67;   /* Muted Plum */
-  --fio-purple: #3A004D; /* Deep Royal Violet */
-  --fio-aurora: #D1B3D5; /* Pastel Lavender */
+  /* Warm cream and brown portfolio palette */
+  --fio-cyan: #C08552;
+  --fio-blue: #8C5A3C;
+  --fio-purple: #4B2E2B;
+  --fio-aurora: #E8C9AD;
 
-  /* DIKUNCI MATI KE WARNA PILIHAN FIO (#EBE6EF) */
-  --bg-page: #EBE6EF; 
+  --bg-page: #FFF8F0;
   --bg-card: #ffffff;
-  --bg-card-2: #f5f2f7;  /* Disesuaikan tipis agar menyatu dengan background */
+  --bg-card-2: #FFFDF9;
 
   /* Warna Teks Dibuat Gelap Agar Kontras & Terbaca Sempurna */
-  --text-h: #3A004D;     /* Menggunakan Ungu Tergelap untuk Judul */
-  --text-body: #51385c;  /* Ungu Gelap Medium untuk isi teks */
-  --text-muted: #8B4F67;  /* Muted Plum untuk teks kecil/keterangan */
+  --text-h: #4B2E2B;
+  --text-body: #6D554A;
+  --text-muted: #8C5A3C;
 
-  --border-subtle: rgba(58, 0, 77, 0.1);
-  --border-mid: rgba(58, 0, 77, 0.18);
+  --border-subtle: rgba(75, 46, 43, 0.1);
+  --border-mid: rgba(75, 46, 43, 0.18);
 
-  --hero-bg-0: #EBE6EF;
-  --hero-bg-1: #EBE6EF;
-  --hero-bg-2: #EBE6EF;
-  --hero-text: #3A004D;
-  --hero-text-muted: #8B4F67;
-  --hero-text-faint: rgba(58, 0, 77, 0.35);
+  --hero-bg-0: #FFF8F0;
+  --hero-bg-1: #FFF8F0;
+  --hero-bg-2: #FFF8F0;
+  --hero-text: #4B2E2B;
+  --hero-text-muted: #8C5A3C;
+  --hero-text-faint: rgba(75, 46, 43, 0.35);
 
-  --grad-holo: linear-gradient(135deg, #F0EEF5, #D1B3D5, #9E4ABB, #3A004D);
-  --grad-cb: linear-gradient(135deg, #9E4ABB, #3A004D);
-  --grad-bp: linear-gradient(135deg, #8B4F67, #9E4ABB);
-  --grad-pa: linear-gradient(135deg, #3A004D, #8B4F67);
+  --grad-holo: linear-gradient(135deg, #FFF8F0, #E8C9AD, #C08552, #4B2E2B);
+  --grad-cb: linear-gradient(135deg, #C08552, #4B2E2B);
+  --grad-bp: linear-gradient(135deg, #8C5A3C, #C08552);
+  --grad-pa: linear-gradient(135deg, #4B2E2B, #8C5A3C);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -95,19 +94,19 @@
 
 /* Tetap mempertahankan dark mode jika suatu saat kamu ingin mengaktifkannya */
 .dark {
-  --prism-cyan: 0 200 240;
-  --prism-lavender: 139 92 246;
-  --prism-blue: 74 124 247;
-  --prism-glow: 240 98 146;
+  --prism-cyan: 192 133 82;
+  --prism-lavender: 232 201 173;
+  --prism-blue: 140 90 60;
+  --prism-glow: 255 248 240;
 
-  --bg-page: #06070f;
-  --bg-card: #0e1120;
-  --bg-card-2: #131729;
-  --text-h: #f4f6ff;
-  --text-body: #c9cee0;
-  --text-muted: #8891a8;
-  --border-subtle: rgba(0, 200, 240, 0.12);
-  --border-mid: rgba(0, 200, 240, 0.22);
+  --bg-page: #FFF8F0;
+  --bg-card: #4B2E2B;
+  --bg-card-2: #8C5A3C;
+  --text-h: #FFF8F0;
+  --text-body: #E8C9AD;
+  --text-muted: #C08552;
+  --border-subtle: rgba(192, 133, 82, 0.18);
+  --border-mid: rgba(192, 133, 82, 0.3);
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -146,7 +145,7 @@
 }
 
 body {
-  background: var(--bg-page);
+  background: #FFF8F0;
   color: var(--text-body);
   font-family: var(--font-poppins), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -157,19 +156,19 @@ body {
 }
 
 ::selection {
-  background: rgba(158, 74, 187, 0.2);
+  background: rgba(192, 133, 82, 0.22);
   color: var(--text-h);
 }
 
-::-webkit-scrollbar {
-  width: 6px;
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #9E4ABB, #3A004D);
-  border-radius: 4px;
+
+html::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -184,7 +183,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #9E4ABB;
+  outline: 2px solid #C08552;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -317,7 +316,7 @@ div[id="projects"],
 
 div[id="journey"],
 div[id="contact"] {
-  background-color: #EBE6EF !important;
+  background-color: #FFF8F0 !important;
   background-image: none !important;
 }
 
@@ -328,8 +327,8 @@ div[id="contact"] {
 div[class*="bg-card"],
 div[class*="bg-slate-"],
 div[class*="bg-[#"] {
-  background-color: #0e1120 !important;
-  border: 1px solid rgba(139, 92, 246, 0.15) !important;
+  background-color: #4B2E2B !important;
+  border: 1px solid rgba(192, 133, 82, 0.28) !important;
 }
 
 /* 3. PAKSA SEMUA TEKS DI DALAM KARTU GELAP MENJADI LILAC CERAH / PUTIH */
@@ -337,10 +336,10 @@ div[class*="bg-[#"] {
 [class*="bento-"] *,
 div[class*="bg-card"] *,
 div[class*="bg-slate-900"] * {
-  color: #ffffff !important; 
+  color: #FFF8F0 !important;
 }
 .bento-grid > div p, [class*="bento-"] p, div[class*="bg-card"] p {
-  color: #94a3b8 !important; 
+  color: #E8C9AD !important;
 }
 
 /* 4. Teks Luar Halaman Kunci ke Ungu Gelap */
@@ -349,7 +348,7 @@ main > section h2,
 .section-title,
 #about h2, 
 #highlights h2 {
-  color: #3A004D;
+  color: #4B2E2B;
 }
 
 @theme inline {
@@ -405,4 +404,47 @@ main > section h2,
   html {
     @apply font-sans;
   }
+}
+
+/* Keep the Hero's cream backdrop visible above the legacy dark-background overrides. */
+#hero {
+  background-color: #fff8f0 !important;
+  background-image: none !important;
+}
+
+#hero > div:first-child {
+  background-color: #fff8f0 !important;
+  background-image: none !important;
+}
+
+#about {
+  background-color: #fff8f0 !important;
+  background-image: none !important;
+}
+
+#about h1,
+#about h2 {
+  color: #4b2e2b;
+}
+
+#tools-skills {
+  background-color: #fff8f0 !important;
+  background-image: none !important;
+}
+
+#tools-skills h2 {
+  color: #4b2e2b !important;
+}
+
+#tools-skills div[class*="bg-"] {
+  background-color: #fffdf9 !important;
+}
+
+#tools-skills div[class*="bg-"] span {
+  color: #4b2e2b !important;
+}
+
+section#three-tunnel-section.endless-root {
+  background-color: #fff8f0 !important;
+  background-image: radial-gradient(ellipse at 50% 45%, rgba(192, 133, 82, 0.12), transparent 68%) !important;
 }

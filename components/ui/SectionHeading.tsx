@@ -36,17 +36,17 @@ export default function SectionHeading({
           {!isCenter && (
             <div
               className="h-px w-8 rounded-full"
-              style={{ background: "linear-gradient(90deg, #3A004D, #8B4F67)" }}
+              style={{ background: "linear-gradient(90deg, #4B2E2B, #8C5A3C)" }}
               aria-hidden="true"
             />
           )}
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8B4F67] font-semibold">
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8C5A3C] font-semibold">
             {eyebrow}
           </span>
           {isCenter && (
             <div
               className="h-px w-8 rounded-full"
-              style={{ background: "linear-gradient(90deg, #4a7cf7, #8b5cf6)" }}
+              style={{ background: "linear-gradient(90deg, #8C5A3C, #C08552)" }}
               aria-hidden="true"
             />
           )}
@@ -57,7 +57,7 @@ export default function SectionHeading({
         initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
         animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
         transition={{ duration: 0.65, ease, delay: 0.05 }}
-        className="relative inline-block text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-white"
+        className="relative inline-block text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-tight text-[#4B2E2B]"
         style={{ fontFamily: "var(--font-poppins)" }}
       >
         {title}
@@ -65,7 +65,7 @@ export default function SectionHeading({
         <motion.span
           className="absolute -bottom-2 left-0 h-[3px] rounded-full"
           style={{
-            background: "linear-gradient(90deg, #00c8f0, #4a7cf7, #8b5cf6, #f06292)",
+            background: "linear-gradient(90deg, #E8C9AD, #C08552, #8C5A3C)",
           }}
           initial={{ width: "0%" }}
           animate={inView ? { width: "100%" } : { width: "0%" }}
@@ -79,7 +79,7 @@ export default function SectionHeading({
           initial={{ opacity: 0, y: 10 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, ease, delay: 0.2 }}
-          className="mt-5 text-[15px] leading-relaxed text-[#3A004D] font-medium"
+          className="mt-5 text-[15px] leading-relaxed text-[#6D554A] font-medium"
           style={{ fontFamily: "var(--font-poppins)" }}
         >
           {subtitle}

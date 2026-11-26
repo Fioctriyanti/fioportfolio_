@@ -47,12 +47,12 @@ export default function AboutStory() {
             <div
               className="h-px w-6 rounded-full"
               style={{
-                background: "linear-gradient(90deg, #3A004D, #8B4F67)",
+                background: "linear-gradient(90deg, #4B2E2B, #8C5A3C)",
               }}
               aria-hidden="true"
             />
             {/* Mengubah warna teks judul kecil menjadi Muted Plum */}
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B4F67] font-semibold">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8C5A3C] font-semibold">
               {para.eyebrow}
             </span>
           </div>
@@ -60,7 +60,7 @@ export default function AboutStory() {
           {/* Paragraph */}
           {/* Mengubah warna paragraf utama menjadi Ungu Gelap Medium agar terbaca di background terang */}
           <p
-            className="text-[15px] leading-[1.85] text-[#51385c]"
+            className="text-[15px] leading-[1.85] text-[#6D554A]"
             style={{ fontFamily: "var(--font-poppins)" }}
           >
             {para.text}
@@ -75,26 +75,26 @@ export default function AboutStory() {
         transition={{ duration: 0.5, ease, delay: 0.6 }}
         className="mt-10 flex flex-wrap items-center gap-3"
       >
-        {/* BADGE: Dikunci ke Dark Violet (#3A004D) & Teks Lilac Cerah (#EBE6EF) */}
+        {/* Warm espresso badge with cream text. */}
         <span
           className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-semibold shadow-sm"
           style={{
-            backgroundColor: "#3A004D",
-            color: "#EBE6EF",
+            backgroundColor: "#4B2E2B",
+            color: "#FFF8F0",
             border: "1px solid rgba(58, 0, 77, 0.1)",
           }}
         >
           <span
             className="h-2 w-2 animate-pulse rounded-full"
-            style={{ background: "#EBE6EF" }} /* Dot indikator menjadi Lilac Cerah mengikuti teks */
+            style={{ background: "#FFF8F0" }}
             aria-hidden="true"
           />
           Open to internships &amp; entry-level roles
         </span>
 
         {/* Text Location: Surabaya, Indonesia */}
-        <span className="flex items-center gap-1.5 text-[12px] text-[#3A004D]/60 font-medium">
-          <MapPin className="h-3.5 w-3.5 text-[#8B4F67]" strokeWidth={2} />
+        <span className="flex items-center gap-1.5 text-[12px] text-[#4B2E2B]/60 font-medium">
+          <MapPin className="h-3.5 w-3.5 text-[#8C5A3C]" strokeWidth={2} />
           Surabaya, Indonesia
         </span>
       </motion.div>

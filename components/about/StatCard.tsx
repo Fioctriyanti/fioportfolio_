@@ -25,28 +25,28 @@ export interface StatCardData {
 
 const ACCENT_MAP = {
   cyan: {
-    gradient: "linear-gradient(135deg, #00c8f0, #4a7cf7)",
-    glow: "rgba(0, 200, 240, 0.22)",
-    border: "rgba(0, 200, 240, 0.2)",
-    text: "#00c8f0",
+    gradient: "linear-gradient(135deg, #C08552, #8C5A3C)",
+    glow: "rgba(192, 133, 82, 0.22)",
+    border: "rgba(192, 133, 82, 0.2)",
+    text: "#C08552",
   },
   blue: {
-    gradient: "linear-gradient(135deg, #4a7cf7, #6b8fff)",
-    glow: "rgba(74, 124, 247, 0.22)",
-    border: "rgba(74, 124, 247, 0.2)",
-    text: "#7a9cff",
+    gradient: "linear-gradient(135deg, #8C5A3C, #C08552)",
+    glow: "rgba(140, 90, 60, 0.22)",
+    border: "rgba(140, 90, 60, 0.2)",
+    text: "#E8C9AD",
   },
   purple: {
-    gradient: "linear-gradient(135deg, #8b5cf6, #a78bfa)",
-    glow: "rgba(139, 92, 246, 0.22)",
-    border: "rgba(139, 92, 246, 0.2)",
-    text: "#a78bfa",
+    gradient: "linear-gradient(135deg, #C08552, #E8C9AD)",
+    glow: "rgba(192, 133, 82, 0.22)",
+    border: "rgba(192, 133, 82, 0.2)",
+    text: "#E8C9AD",
   },
   aurora: {
-    gradient: "linear-gradient(135deg, #f06292, #f48fb1)",
-    glow: "rgba(240, 98, 146, 0.22)",
-    border: "rgba(240, 98, 146, 0.2)",
-    text: "#f48fb1",
+    gradient: "linear-gradient(135deg, #8C5A3C, #E8C9AD)",
+    glow: "rgba(140, 90, 60, 0.22)",
+    border: "rgba(140, 90, 60, 0.2)",
+    text: "#E8C9AD",
   },
 };
 
@@ -98,7 +98,7 @@ export default function StatCard({ data, visible }: StatCardProps) {
       className="group relative overflow-hidden rounded-2xl p-5 transition-transform duration-300"
       style={{
         background:
-          "linear-gradient(135deg, rgba(14,17,32,0.85), rgba(10,13,28,0.9))",
+          "linear-gradient(135deg, rgba(75,46,43,0.94), rgba(92,57,48,0.96))",
         border: `1px solid ${hovered ? accent.border : "rgba(255,255,255,0.06)"}`,
         backdropFilter: "blur(20px)",
         WebkitBackdropFilter: "blur(20px)",
