@@ -77,7 +77,8 @@ const PROJECTS: PortfolioProject[] = [
     image: "/images/projects/dashboardadminkalerose-hero.jpeg",
     category: "Asah Capstone Project",
     period: "2025–2026",
-    github: "https://github.com/DICODING-CAPSTONE-PROJECT/kalerose-data-analytics",
+    liveDemo: "https://florist-analytics-dashboard.netlify.app/",
+    github: "https://github.com/Fioctriyanti/florist-analytics-portfolio",
     description: "Cleaned and processed sales transaction data to improve data quality and reliability. Conducted exploratory data analysis and defined key sales performance indicators to support development of the admin dashboard.",
   },
   {
@@ -121,7 +122,8 @@ export default function Projects() {
 
         <div className="mx-auto mt-10 max-w-4xl divide-y divide-white border-y border-white">
           {PROJECTS.map(({ slug, title, category, period, description, github, liveDemo }) => (
-            <details key={slug} className="group">
+            // A direct link to the content can make the browser open this before React hydrates.
+            <details key={slug} className="group" suppressHydrationWarning>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold focus-visible:outline-2 [&::-webkit-details-marker]:hidden">
                 {title}
                 <span aria-hidden="true" className="text-xl font-normal group-open:rotate-45">+</span>
